@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visualiseur de transformations matricielles 2D</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <h1>Visualiseur de transformations matricielles 2D</h1>
+    <p>Les points sont des vecteurs-colonnes en coordonnées homogènes (x, y, 1)ᵀ.</p>
+  </header>
+
+  <main class="disposition">
+    <!-- Colonne de gauche : saisie -->
+    <aside class="panneau">
+      <section class="carte">
+        <h2><span class="numero">1</span> Polygone</h2>
+        <p class="aide">Au moins trois sommets, reliés dans l'ordre de saisie. Le dessin se met à jour pendant la frappe.</p>
+        <table class="table-points">
+          <thead><tr><th></th><th>x</th><th>y</th><th></th></tr></thead>
+          <tbody id="corps-points"></tbody>
+        </table>
+        <button type="button" id="btn-ajouter-point" class="secondaire pleine-largeur">+ Ajouter un sommet</button>
+        <p id="msg-polygone" class="message" role="alert" hidden></p>
+      </section>
+
+      <section class="carte">
+        <h2><span class="numero">2</span> Transformation</h2>
+        <form id="form-transformation">
+          <label class="champ" for="choix-transformation"><span>Type</span></label>
+          <select id="choix-transformation"></select>
+          <div id="zone-parametres" class="parametres"></div>
+          <div class="apercu">
+            <span class="aide">Matrice (3×3 homogène)</span>
+            <div id="apercu-matrice"></div>
+          </div>
+          <button type="submit" class="pleine-largeur">Appliquer</button>
+          <p id="msg-transformation" class="message" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="carte">
+        <h2>Exemples</h2>
+        <div id="liste-exemples" class="liste-exemples"></div>
+      </section>
+    </aside>
+
+    <!-- Centre : repère -->
+    <section class="carte carte-repere">
+      <canvas id="repere" aria-label="Repère cartésien avec le polygone original et le polygone transformé"></canvas>
+      <div class="legende">
+        <span><i class="pastille original"></i>Original (A, B, …)</span>
+        <span><i class="pastille transforme"></i>Transformé (A', B', …)</span>
+        <label><input type="checkbox" id="case-etapes"> Étapes intermédiaires</label>
+      </div>
+    </section>
+
+    <!-- Colonne de droite : résultats -->
+    <aside class="panneau">
+      <section class="carte">
+        <div class="titre-actions">
+          <h2>Historique</h2>
+          <div class="actions">
+            <button type="button" id="btn-annuler" class="secondaire petit">Annuler</button>
+            <button type="button" id="btn-reinitialiser" class="secondaire petit">Réinitialiser</button>
+          </div>
+        </div>
+        <p id="historique-vide" class="aide">Aucune transformation appliquée.</p>
+        <ol id="historique" class="historique"></ol>
+      </section>
+
+      <section class="carte">
+        <h2>Matrice composée</h2>
+        <p id="formule-composition" class="formule"></p>
+        <div id="matrice-composee"></div>
+      </section>
+
+      <section class="carte">
+        <h2>Coordonnées</h2>
+        <table id="table-coordonnees" class="table-coordonnees"></table>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Logique métier (calcul) puis affichage puis interface -->
+  <script src="js/matrices.js"></script>
+  <script src="js/transformations.js"></script>
+  <script src="js/exemples.js"></script>
+  <script src="js/repere.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

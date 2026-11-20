@@ -1,0 +1,258 @@
+/* ------------------------------------------------------------------ */
+/*  Variables                                                          */
+/* ------------------------------------------------------------------ */
+:root {
+  --fond: #f1f4f9;
+  --carte: #ffffff;
+  --bordure: #dde3ec;
+  --texte: #1e293b;
+  --texte-doux: #64748b;
+  --accent: #2563eb;
+  --accent-fonce: #1d4ed8;
+  --original: #2563eb;
+  --transforme: #ea580c;
+  --erreur: #dc2626;
+  --rayon: 10px;
+  --ombre: 0 1px 2px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Mise en page                                                       */
+/* ------------------------------------------------------------------ */
+.entete {
+  padding: 14px 20px;
+  background: var(--carte);
+  border-bottom: 1px solid var(--bordure);
+}
+.entete h1 { margin: 0; font-size: 19px; }
+.entete p { margin: 2px 0 0; color: var(--texte-doux); font-size: 13px; }
+
+.disposition {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 320px;
+  gap: 14px;
+  padding: 14px;
+  height: calc(100vh - 66px);
+  min-height: 560px;
+}
+
+.panneau {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 14px;
+}
+
+.carte h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.numero {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+}
+
+.carte-repere {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+#repere {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: block;
+}
+
+.legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+  padding: 10px 14px;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-doux);
+  font-size: 13px;
+}
+.legende label { margin-left: auto; display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.pastille {
+  display: inline-block;
+  width: 22px;
+  height: 0;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-top: 3px dashed var(--original);
+}
+.pastille.transforme { border-top-style: solid; border-color: var(--transforme); }
+
+@media (max-width: 1100px) {
+  .disposition {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+  .carte-repere { height: 70vh; min-height: 420px; order: -1; }
+  .panneau { overflow: visible; }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Formulaires                                                        */
+/* ------------------------------------------------------------------ */
+.aide { color: var(--texte-doux); font-size: 12.5px; margin: 0 0 8px; }
+
+input[type="text"], select {
+  width: 100%;
+  padding: 7px 9px;
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--bordure);
+  border-radius: 7px;
+  background: #fff;
+}
+input[type="text"]:focus, select:focus {
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  border-color: var(--accent);
+}
+input.invalide { border-color: var(--erreur); background: #fef2f2; }
+
+.champ { display: block; margin: 8px 0 4px; }
+.champ span { display: block; font-weight: 600; font-size: 12.5px; margin-bottom: 4px; }
+.parametres { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+.parametres .aide { grid-column: 1 / -1; margin-top: 8px; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: var(--accent-fonce); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.secondaire { background: #fff; color: var(--accent); }
+button.secondaire:hover:not(:disabled) { background: #eff6ff; }
+button.petit { padding: 4px 9px; font-size: 12.5px; }
+button.pleine-largeur { width: 100%; margin-top: 10px; }
+button.icone {
+  width: 28px; height: 28px; padding: 0;
+  background: transparent; color: var(--texte-doux); border-color: transparent;
+  font-size: 18px; line-height: 1;
+}
+button.icone:hover:not(:disabled) { background: #fee2e2; color: var(--erreur); }
+
+.message {
+  margin: 8px 0 0;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: #fef2f2;
+  color: var(--erreur);
+  font-size: 12.5px;
+}
+
+/* Table des sommets */
+.table-points { width: 100%; border-collapse: collapse; }
+.table-points th { font-size: 12px; color: var(--texte-doux); font-weight: 600; padding: 2px 4px; }
+.table-points tbody th { color: var(--original); font-size: 13px; width: 24px; }
+.table-points td { padding: 3px 3px; }
+.table-points td:last-child { width: 30px; }
+
+/* Aperçu de matrice */
+.apercu { margin: 12px 0 4px; }
+.apercu .aide { display: block; margin-bottom: 6px; }
+
+/* Exemples */
+.liste-exemples { display: flex; flex-direction: column; gap: 8px; }
+button.exemple {
+  display: flex; flex-direction: column; gap: 2px;
+  text-align: left; font-weight: normal;
+  background: #f8fafc; color: var(--texte); border-color: var(--bordure);
+}
+button.exemple:hover { background: #eff6ff; border-color: var(--accent); }
+button.exemple span { color: var(--texte-doux); font-size: 12px; }
+
+/* ------------------------------------------------------------------ */
+/*  Matrices (crochets dessinés en CSS)                                */
+/* ------------------------------------------------------------------ */
+.matrice {
+  border-collapse: separate;
+  border-spacing: 0;
+  position: relative;
+  margin: 2px 8px;
+  font-family: "Cambria Math", Cambria, Georgia, serif;
+  font-size: 15px;
+}
+.matrice td { padding: 2px 10px; text-align: center; min-width: 30px; }
+.matrice.compacte { font-size: 12.5px; flex-shrink: 0; }
+.matrice.compacte td { padding: 0 7px; min-width: 22px; }
+/* Crochets [ ] dessinés de chaque côté */
+.matrice::before, .matrice::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0;
+  width: 5px;
+  border: 1.5px solid var(--texte);
+}
+.matrice::before { left: 0; border-right: none; }
+.matrice::after { right: 0; border-left: none; }
+
+/* ------------------------------------------------------------------ */
+/*  Historique et résultats                                            */
+/* ------------------------------------------------------------------ */
+.titre-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.titre-actions h2 { margin: 0; }
+.actions { display: flex; gap: 6px; }
+
+.historique { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.historique li {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 8px; border: 1px solid var(--bordure); border-radius: 8px; background: #f8fafc;
+}
+.etape-entete { font-size: 13px; }
+.symbole {
+  display: inline-block; margin-right: 6px; padding: 1px 6px; border-radius: 5px;
+  background: #fff7ed; color: var(--transforme); font-weight: 700;
+  font-family: "Cambria Math", Cambria, Georgia, serif;
+}
+
+.formule { font-family: "Cambria Math", Cambria, Georgia, serif; font-size: 16px; margin: 0 0 10px; }
+.formule .aide { font-family: system-ui, sans-serif; }
+
+.table-coordonnees { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.table-coordonnees th, .table-coordonnees td { padding: 5px 4px; border-bottom: 1px solid #eef1f5; text-align: left; }
+.table-coordonnees th { color: var(--original); width: 22px; }
+.table-coordonnees .fleche { color: var(--texte-doux); width: 18px; }
+.table-coordonnees .transforme { color: var(--transforme); font-weight: 600; }
+.etape-entete { flex: 1; }
